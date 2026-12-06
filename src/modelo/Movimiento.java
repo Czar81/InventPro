@@ -1,18 +1,43 @@
-package inventpro;
+package modelo;
 
 /**
- * ESQUELETO TEMPORAL para que compile la integracion.
- * Persona 2 reemplaza este archivo con su version final.
+ * Clase de datos: una entrada o salida de inventario.
+ * Se guarda dentro de cada NodoLista de la ListaDoble.
  */
 public class Movimiento {
 
+    private String codigoMovimiento;
     private String codigoProducto;
+    private String nombreProducto;
     private String tipo;
     private int cantidad;
     private String fecha;
     private String responsable;
 
     public Movimiento() {
+        this.codigoMovimiento = "";
+        this.codigoProducto = "";
+        this.nombreProducto = "";
+        this.tipo = "";
+        this.cantidad = 0;
+        this.fecha = "";
+        this.responsable = "";
+    }
+
+    public String getCodigoMovimiento() {
+        return codigoMovimiento;
+    }
+
+    public void setCodigoMovimiento(String codigoMovimiento) {
+        this.codigoMovimiento = codigoMovimiento;
+    }
+
+    public String getNombreProducto() {
+        return nombreProducto;
+    }
+
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
     }
 
     public String getCodigoProducto() {
@@ -57,6 +82,8 @@ public class Movimiento {
 
     @Override
     public String toString() {
-        return "codigoProducto: " + codigoProducto + " | tipo: " + tipo + " | cantidad: " + cantidad + " | fecha: " + fecha + " | responsable: " + responsable;
+        return "Mov: " + codigoMovimiento + " | " + tipo + " | Producto: " + codigoProducto
+                + " - " + nombreProducto + " | Cantidad: " + cantidad
+                + " | Fecha: " + fecha + " | Responsable: " + responsable;
     }
 }

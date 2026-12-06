@@ -1,4 +1,14 @@
-package inventpro;
+package logica;
+
+import estructuras.ArbolBST;
+import estructuras.ColaPedidos;
+import estructuras.ListaDoble;
+import estructuras.NodoArbol;
+import estructuras.PilaRetiros;
+import modelo.Movimiento;
+import modelo.Pedido;
+import modelo.Producto;
+import modelo.Retiro;
 
 /**
  * Clase gestora: conecta las cuatro estructuras del sistema.
@@ -23,6 +33,7 @@ public class GestorInventario {
     private PilaRetiros retiros;
     private Validador validador;
     private String mensaje;
+    private int contadorMovimientos;
 
     public GestorInventario() {
         arbol = new ArbolBST();
@@ -31,6 +42,7 @@ public class GestorInventario {
         retiros = new PilaRetiros();
         validador = new Validador();
         mensaje = "";
+        contadorMovimientos = 0;
     }
 
     // Detalle de la ultima operacion (errores o alertas)
@@ -42,17 +54,16 @@ public class GestorInventario {
     // Productos (ArbolBST) - opciones a, b, c y g
     // ---------------------------------------------------------------
 
-    // a) Registra el producto si el codigo no esta repetido
-    public boolean registrarProducto(Producto p) {
+    // a) Registra el producto si el codigo no esta repetido.
+    // Si queda en el stock minimo genera el pedido (fecha para el pedido).
+    public boolean registrarProducto(Producto p, String fecha) {
         if (arbol.existe(p.getCodigo())) {
             mensaje = "Ya existe un producto con el codigo " + p.getCodigo() + ".";
             return false;
         }
         arbol.insertar(p);
         mensaje = "Producto registrado.";
-        if (p.estaEnStockMinimo()) {
-            mensaje += "\nALERTA: el producto se registro en su stock minimo.";
-        }
+        verificarStockMinimo(p, true, fecha);
         return true;
     }
 
@@ -68,18 +79,18 @@ public class GestorInventario {
     // c) Modifica nombre, categoria, precio y stock minimo.
     // La cantidad solo cambia con entradas, salidas, pedidos y retiros,
     // asi todo cambio de existencias queda registrado en el historial.
-    public boolean modificarProducto(Producto p) {
+    // Si el nuevo stock minimo deja el producto en el minimo, genera el pedido.
+    public boolean modificarProducto(Producto p, String fecha) {
         Producto actual = arbol.buscar(p.getCodigo());
         if (actual == null) {
             mensaje = "No existe un producto con el codigo " + p.getCodigo() + ".";
             return false;
         }
         p.setCantidad(actual.getCantidad());
+        boolean estabaSobreMinimo = !actual.estaEnStockMinimo();
         arbol.modificar(p);
         mensaje = "Producto modificado.";
-        if (actual.estaEnStockMinimo()) {
-            mensaje += "\nALERTA: con el nuevo stock minimo el producto quedo en stock minimo.";
-        }
+        verificarStockMinimo(actual, estabaSobreMinimo, fecha);
         return true;
     }
 
@@ -114,7 +125,7 @@ public class GestorInventario {
             return false;
         }
         p.setCantidad(p.getCantidad() + cant);
-        guardarMovimiento(codigo, "ENTRADA", cant, fecha, responsable);
+        guardarMovimiento(p, "ENTRADA", cant, fecha, responsable);
         mensaje = "Entrada registrada. Nueva existencia: " + p.getCantidad();
         return true;
     }
@@ -134,7 +145,7 @@ public class GestorInventario {
         }
         boolean estabaSobreMinimo = !p.estaEnStockMinimo();
         p.setCantidad(p.getCantidad() - cant);
-        guardarMovimiento(codigo, "SALIDA", cant, fecha, responsable);
+        guardarMovimiento(p, "SALIDA", cant, fecha, responsable);
         mensaje = "Salida registrada. Nueva existencia: " + p.getCantidad();
         verificarStockMinimo(p, estabaSobreMinimo, fecha);
         return true;
@@ -151,10 +162,14 @@ public class GestorInventario {
         return historial.mostrarAtras();
     }
 
-    private void guardarMovimiento(String codigo, String tipo, int cant,
+    // Cada movimiento recibe un codigo consecutivo (M1, M2, ...)
+    private void guardarMovimiento(Producto p, String tipo, int cant,
                                    String fecha, String responsable) {
+        contadorMovimientos++;
         Movimiento m = new Movimiento();
-        m.setCodigoProducto(codigo);
+        m.setCodigoMovimiento("M" + contadorMovimientos);
+        m.setCodigoProducto(p.getCodigo());
+        m.setNombreProducto(p.getNombre());
         m.setTipo(tipo);
         m.setCantidad(cant);
         m.setFecha(fecha);
@@ -252,7 +267,7 @@ public class GestorInventario {
             return false;
         }
         p.setCantidad(p.getCantidad() + pedido.getCantidad());
-        guardarMovimiento(p.getCodigo(), "ENTRADA", pedido.getCantidad(), fecha, responsable);
+        guardarMovimiento(p, "ENTRADA", pedido.getCantidad(), fecha, responsable);
         mensaje = "Pedido atendido: +" + pedido.getCantidad() + " de " + p.getNombre()
                 + ". Nueva existencia: " + p.getCantidad();
         return true;
@@ -280,6 +295,11 @@ public class GestorInventario {
         mensaje = "Retiro registrado. Nueva existencia: " + p.getCantidad();
         verificarStockMinimo(p, estabaSobreMinimo, r.getFecha());
         return true;
+    }
+
+    // k) Retiro de la cima (el ultimo registrado) sin sacarlo de la pila
+    public Retiro verCimaRetiro() {
+        return retiros.verCima();
     }
 
     // k) Retiros desde el ultimo registrado (cima de la pila)

@@ -15,13 +15,13 @@ Curso: SC-304 Estructura de Datos, Universidad Fidélitas. Grupo 5.
 
 ## Cómo ejecutar
 
-**NetBeans:** abrir la carpeta del repositorio como proyecto y ejecutar (Run). La clase principal es `inventpro.Principal`.
+**NetBeans:** abrir la carpeta del repositorio como proyecto y ejecutar (Run). La clase principal es `interfaz.Principal`.
 
 **Consola:**
 
 ```
-javac -d build/classes src/inventpro/*.java
-java -cp build/classes inventpro.Principal
+javac -d build/classes src/*/*.java
+java -cp build/classes interfaz.Principal
 ```
 
 ## Menú
@@ -39,15 +39,16 @@ Después de cada operación el menú vuelve al inicio. Si se presiona Cancelar m
 
 ## Estructura del proyecto
 
-Todas las clases están en el paquete `inventpro` (`src/inventpro/`):
+Las clases están organizadas en cuatro paquetes dentro de `src/`:
 
-| Nivel | Clases |
+| Paquete | Clases |
 |---|---|
-| Control | `Principal` (main), `MenuOp` (menú con JOptionPane), `Validador` |
-| Gestor | `GestorInventario` (conecta las cuatro estructuras) |
-| Estructuras | `ArbolBST`, `ListaDoble`, `ColaPedidos`, `PilaRetiros` |
-| Nodos | `NodoArbol`, `NodoLista`, `NodoCola`, `NodoPila` |
-| Datos | `Producto`, `Movimiento`, `Pedido`, `Retiro` |
+| `interfaz` | `Principal` (main), `MenuOp` (menú con JOptionPane) |
+| `logica` | `GestorInventario` (conecta las cuatro estructuras), `Validador` |
+| `estructuras` | `ArbolBST`, `NodoArbol`, `ListaDoble`, `NodoLista`, `ColaPedidos`, `NodoCola`, `PilaRetiros`, `NodoPila` |
+| `modelo` | `Producto`, `Movimiento`, `Pedido`, `Retiro` |
+
+Los nodos de la lista, la cola y la pila (`NodoLista`, `NodoCola`, `NodoPila`) van en `estructuras`, y las clases de datos van en `modelo`.
 
 ## Cómo se conectan las estructuras
 
@@ -58,42 +59,41 @@ Todas las clases están en el paquete `inventpro` (`src/inventpro/`):
 - **Revisar stock mínimo (h):** recorre el árbol y lista los productos con `cantidad <= stockMinimo`.
 - **Pedidos (i):** muestra la cola. Si el usuario confirma, atiende el pedido del frente: lo desencola, suma la mercadería al producto en el árbol y lo registra como `ENTRADA` en la lista.
 - **Retiro (j):** pide confirmación, resta la cantidad en el árbol y apila el retiro (código, motivo, fecha y cantidad). También revisa el stock mínimo.
+- **Ver retirados (k):** muestra la pila desde la cima y el retiro de la cima (`verCima`).
+- **Registrar (a) y modificar (c):** si el producto queda en el stock mínimo (por la cantidad inicial o por un nuevo stock mínimo) también se muestra la alerta y se encola un pedido; en ese caso se pide la fecha del pedido.
 - **Modificar (c):** cambia nombre, categoría, precio y stock mínimo. La cantidad solo cambia con entradas, salidas, pedidos y retiros, para que todo cambio de existencias quede en el historial.
 
 ## Validaciones (`Validador`)
 
-- Código: no vacío, solo letras y números, máximo 10 caracteres. Se guarda en mayúsculas. No se permiten códigos duplicados.
+- Código: no vacío, solo letras y números, máximo 10 caracteres (ej: `P001`). Se guarda en mayúsculas, así que `p001` y `P001` son el mismo código. No se permiten códigos duplicados.
 - Campos de texto: no pueden quedar vacíos.
 - Cantidades: enteros no negativos (entradas, salidas y retiros deben ser mayores que cero).
 - Precio: número no negativo, con punto decimal opcional.
 - Salidas y retiros: no pueden superar la existencia.
 - Fechas: se guardan como `String` con formato `dd/mm/aaaa`.
-- Opciones del menú: una letra de la `a` a la `l`.
-- Confirmación antes de retirar productos y antes de salir.
+- Opciones del menú: una letra de la `a` a la `l`, en mayúscula o minúscula.
+- Confirmación (escribir `S` o `N`) antes de retirar productos y antes de salir.
 
 ## Reglas del proyecto
 
 - **No se usa ningún arreglo ni colección** (`ArrayList`, `Stack`, `Queue`, `Map`, `String[]`, etc.). Todo se hace con nodos propios. La única excepción es la firma obligatoria `main(String[] args)`.
-- Los textos se recorren con `charAt` (sin `split` ni `toCharArray`).
+- Solo se usa lo visto en clase: `JOptionPane` para la interacción (sin `Scanner`), `charAt` para recorrer textos (sin `Character`, `split` ni `substring`); se usan `trim`, `toUpperCase` y `toLowerCase` solo para limpiar lo que escribe el usuario y recursividad en el árbol.
 - Los recorridos y los métodos `mostrar` devuelven un `String` para mostrarlo en un `JOptionPane`.
 
-## Contrato con las estructuras de Persona 2 y Persona 3
+## Estructuras y sus operaciones
 
-El gestor ya está programado contra estos métodos (según el UML del Avance 1). Mientras no estén listas, en la rama de integración hay **esqueletos temporales** con estos mismos métodos, marcados con `ESQUELETO TEMPORAL`, para que el proyecto compile. Cada persona reemplaza esos archivos con su versión final y agrega su clase nodo.
+| Estructura | Nodo | Operaciones |
+|---|---|---|
+| `ArbolBST` (productos por código) | `NodoArbol` | `insertar`, `buscar`, `modificar`, `existe`, `inorden`, `preorden`, `postorden`, `calcularValorTotal` |
+| `ListaDoble` (movimientos) | `NodoLista` | `vacia`, `insertar` (al final), `mostrarAdelante`, `mostrarAtras` |
+| `ColaPedidos` (pedidos, FIFO) | `NodoCola` | `vacia`, `encolar`, `desencolar`, `verFrente`, `mostrar` |
+| `PilaRetiros` (retirados, LIFO) | `NodoPila` | `vacia`, `apilar`, `desapilar`, `verCima`, `mostrar` |
 
-| Clase | Métodos que usa el gestor |
-|---|---|
-| `Movimiento` | `Movimiento()`, setters de `codigoProducto`, `tipo`, `cantidad`, `fecha`, `responsable`, y `toString()` |
-| `ListaDoble` | `vacia()`, `insertar(Movimiento)` al final, `mostrarAdelante(): String`, `mostrarAtras(): String` |
-| `Pedido` | `Pedido()`, setters/getters de `codigoProducto`, `cantidad`, `fecha`, y `toString()` |
-| `ColaPedidos` | `vacia()`, `encolar(Pedido)`, `desencolar(): Pedido`, `verFrente(): Pedido`, `mostrar(): String` |
-| `Retiro` | `Retiro()`, setters/getters de `codigoProducto`, `motivo`, `cantidad`, `fecha`, y `toString()` |
-| `PilaRetiros` | `vacia()`, `apilar(Retiro)`, `desapilar(): Retiro`, `verCima(): Retiro`, `mostrar(): String` |
+Cada movimiento guarda código (`M1`, `M2`, ...), tipo, producto (código y nombre), cantidad, fecha y responsable.
 
 ## Flujo de trabajo con Git
 
 - Cada integrante trabaja en su propia rama `feature/...` y hace sus propios commits.
 - Ramas: `feature/arbol-bst` (Persona 1), `feature/lista-doble` (Persona 2), `feature/cola-pila` (Persona 3), `feature/integracion-menu` (Persona 4).
 - Antes de unir, cada quien prueba su estructura con un main temporal.
-- Para Persona 2 y Persona 3 lo más fácil es crear su rama desde `feature/integracion-menu` y reemplazar los esqueletos: así su cambio es una modificación del archivo y no hay conflictos al unir.
 - Los cambios entran a `main` por pull request.

@@ -1,8 +1,11 @@
-package inventpro;
+package interfaz;
 
 import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
+import logica.GestorInventario;
+import logica.Validador;
+import modelo.Pedido;
+import modelo.Producto;
+import modelo.Retiro;
 
 /**
  * Menu principal con cuadros de dialogo (JOptionPane).
@@ -14,7 +17,7 @@ public class MenuOp {
 
     private GestorInventario gestor;
     private Validador validador;
-    private char op;
+    private int op;
 
     private static final String TITULO = "InventPro";
 
@@ -47,11 +50,12 @@ public class MenuOp {
                 // Cancelar o cerrar la ventana del menu se toma como salir
                 texto = "l";
             }
+            texto = texto.trim().toLowerCase();
             if (!validador.validarOpcion(texto)) {
                 error("Opcion incorrecta. Escriba una letra de la a a la l.");
                 op = ' ';
             } else {
-                op = Character.toLowerCase(texto.trim().charAt(0));
+                op = texto.charAt(0);
                 ejecutar();
             }
         } while (op != 'l');
@@ -90,7 +94,7 @@ public class MenuOp {
                 retirarProducto();
                 break;
             case 'k':
-                mostrarTexto("Productos retirados (ultimo primero)", gestor.consultarRetiros());
+                verRetirados();
                 break;
             case 'l':
                 salir();
@@ -119,7 +123,15 @@ public class MenuOp {
         if (p == null) {
             return;
         }
-        if (gestor.registrarProducto(p)) {
+        // El pedido de reposicion necesita fecha solo si el producto queda en el minimo
+        String fecha = "";
+        if (p.estaEnStockMinimo()) {
+            fecha = pedirFecha();
+            if (fecha == null) {
+                return;
+            }
+        }
+        if (gestor.registrarProducto(p, fecha)) {
             info(gestor.getMensaje());
         } else {
             error(gestor.getMensaje());
@@ -157,7 +169,14 @@ public class MenuOp {
         if (nuevo == null) {
             return;
         }
-        if (gestor.modificarProducto(nuevo)) {
+        String fecha = "";
+        if (!actual.estaEnStockMinimo() && actual.getCantidad() <= nuevo.getStockMinimo()) {
+            fecha = pedirFecha();
+            if (fecha == null) {
+                return;
+            }
+        }
+        if (gestor.modificarProducto(nuevo, fecha)) {
             info(gestor.getMensaje());
         } else {
             error(gestor.getMensaje());
@@ -221,14 +240,18 @@ public class MenuOp {
 
     // f) La lista doble se puede ver en los dos sentidos
     private void verMovimientos() {
-        int sentido = JOptionPane.showConfirmDialog(null,
-                "Desea ver los movimientos del primero al ultimo?\n"
-                + "(Si = hacia adelante, No = hacia atras)",
-                TITULO, JOptionPane.YES_NO_CANCEL_OPTION);
-        if (sentido == JOptionPane.YES_OPTION) {
+        String sentido = JOptionPane.showInputDialog(null,
+                "Como desea ver los movimientos?\n\n1) Hacia adelante\n2) Hacia atras",
+                TITULO, JOptionPane.QUESTION_MESSAGE);
+        if (sentido == null) {
+            return;
+        }
+        if (sentido.equals("1")) {
             mostrarTexto("Movimientos (adelante)", gestor.consultarHistorial(true));
-        } else if (sentido == JOptionPane.NO_OPTION) {
+        } else if (sentido.equals("2")) {
             mostrarTexto("Movimientos (atras)", gestor.consultarHistorial(false));
+        } else {
+            error("Opcion incorrecta. Escriba 1 o 2.");
         }
     }
 
@@ -297,6 +320,16 @@ public class MenuOp {
         }
     }
 
+    // k) Muestra la pila completa y el retiro de la cima
+    private void verRetirados() {
+        String texto = gestor.consultarRetiros();
+        Retiro cima = gestor.verCimaRetiro();
+        if (cima != null) {
+            texto += "\nUltimo retiro (cima): " + cima;
+        }
+        mostrarTexto("Productos retirados (ultimo primero)", texto);
+    }
+
     // l)
     private void salir() {
         if (validador.confirmar("Desea salir de InventPro?")) {
@@ -331,8 +364,9 @@ public class MenuOp {
             if (c == null) {
                 return null;
             }
+            c = c.toUpperCase();
             if (validador.validarCodigo(c)) {
-                return c.toUpperCase();
+                return c;
             }
             error("Codigo invalido. Use solo letras y numeros, maximo 10 caracteres.");
         }
@@ -354,7 +388,7 @@ public class MenuOp {
                 return null;
             }
             if (validador.validarCantidad(c)) {
-                return c.trim();
+                return c;
             }
             error("Debe ser un numero entero no negativo.");
         }
@@ -380,7 +414,7 @@ public class MenuOp {
                 return null;
             }
             if (validador.validarPrecio(p)) {
-                return p.trim();
+                return p;
             }
             error("Precio invalido. Use un numero no negativo, ej: 1500 o 2.50");
         }
@@ -393,7 +427,7 @@ public class MenuOp {
                 return null;
             }
             if (validador.validarFecha(f)) {
-                return f.trim();
+                return f;
             }
             error("Fecha invalida. Use el formato dd/mm/aaaa, ej: 06/12/2026");
         }
@@ -450,18 +484,15 @@ public class MenuOp {
     // ---------------------------------------------------------------
 
     private void info(String mensaje) {
-        JOptionPane.showMessageDialog(null, mensaje, TITULO, JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(null, mensaje, TITULO, JOptionPane.PLAIN_MESSAGE);
     }
 
     private void error(String mensaje) {
         JOptionPane.showMessageDialog(null, mensaje, TITULO, JOptionPane.WARNING_MESSAGE);
     }
 
-    // Textos largos (recorridos, listas) en un area con barra de desplazamiento
+    // Textos largos (recorridos, listas) en un cuadro de mensaje, como Cola.mostrar de Sem06Colas
     private void mostrarTexto(String titulo, String texto) {
-        JTextArea area = new JTextArea(texto, 15, 60);
-        area.setEditable(false);
-        JOptionPane.showMessageDialog(null, new JScrollPane(area), titulo,
-                JOptionPane.PLAIN_MESSAGE);
+        JOptionPane.showMessageDialog(null, texto, titulo, JOptionPane.PLAIN_MESSAGE);
     }
 }

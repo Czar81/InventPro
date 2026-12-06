@@ -1,4 +1,4 @@
-package inventpro;
+package interfaz;
 
 /**
  * Punto de entrada de InventPro: crea el menu y lo inicia.

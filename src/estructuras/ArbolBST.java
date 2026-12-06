@@ -1,4 +1,6 @@
-package inventpro;
+package estructuras;
+
+import modelo.Producto;
 
 /**
  * Arbol binario de busqueda (BST) con el catalogo de productos.
@@ -43,21 +45,25 @@ public class ArbolBST {
         return actual;
     }
 
-    // b) Buscar por codigo. Devuelve null si no existe.
+    // b) Buscar por codigo (recursivo, como buscarRec de Sem11ArbolContactos).
+    // Devuelve null si no existe.
     public Producto buscar(String codigo) {
-        NodoArbol actual = raiz;
-        while (actual != null) {
-            int comparacion = codigo.compareTo(actual.getElemento().getCodigo());
-            if (comparacion == 0) {
-                return actual.getElemento();
-            }
-            if (comparacion < 0) {
-                actual = actual.getIzquierdo();
-            } else {
-                actual = actual.getDerecho();
-            }
+        return buscarRec(raiz, codigo);
+    }
+
+    private Producto buscarRec(NodoArbol actual, String codigo) {
+        if (actual == null) {
+            return null;
         }
-        return null;
+        int comparacion = codigo.compareTo(actual.getElemento().getCodigo());
+        if (comparacion == 0) {
+            return actual.getElemento();
+        }
+        if (comparacion < 0) {
+            return buscarRec(actual.getIzquierdo(), codigo);
+        } else {
+            return buscarRec(actual.getDerecho(), codigo);
+        }
     }
 
     public boolean existe(String codigo) {

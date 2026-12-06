@@ -1,4 +1,4 @@
-package inventpro;
+package modelo;
 
 /**
  * Clase de datos: representa un producto del inventario.

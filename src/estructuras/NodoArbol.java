@@ -1,4 +1,6 @@
-package inventpro;
+package estructuras;
+
+import modelo.Producto;
 
 /**
  * Nodo del arbol binario de busqueda.

@@ -1,99 +1,125 @@
 package inventpro;
 
+/**
+ * Arbol binario de busqueda (BST) con el catalogo de productos.
+ * Ordena los productos por codigo: los codigos menores van a la izquierda
+ * y los mayores a la derecha (se comparan con compareTo de String).
+ * Opciones del menu: a) registrar, b) buscar, c) modificar y g) ver arbol.
+ */
 public class ArbolBST {
-    public NodoArbol raiz;
+
+    private NodoArbol raiz;
 
     public ArbolBST() {
         raiz = null;
     }
 
-    // a) Registrar producto - no permite codigos duplicados
-    public boolean insertar(Producto nuevo) {
-        if (buscar(nuevo.codigo) != null) {
-            return false; // ya existe
+    public boolean vacia() {
+        return raiz == null;
+    }
+
+    public NodoArbol getRaiz() {
+        return raiz;
+    }
+
+    // a) Registrar producto. No permite codigos duplicados.
+    public boolean insertar(Producto p) {
+        if (existe(p.getCodigo())) {
+            return false;
         }
-        raiz = insertarRec(raiz, nuevo);
+        raiz = insertarRec(raiz, p);
         return true;
     }
 
-    private NodoArbol insertarRec(NodoArbol actual, Producto nuevo) {
+    private NodoArbol insertarRec(NodoArbol actual, Producto p) {
         if (actual == null) {
-            return new NodoArbol(nuevo);
+            return new NodoArbol(p);
         }
-        if (nuevo.codigo < actual.producto.codigo) {
-            actual.izquierdo = insertarRec(actual.izquierdo, nuevo);
+        if (p.getCodigo().compareTo(actual.getElemento().getCodigo()) < 0) {
+            actual.setIzquierdo(insertarRec(actual.getIzquierdo(), p));
         } else {
-            actual.derecho = insertarRec(actual.derecho, nuevo);
+            actual.setDerecho(insertarRec(actual.getDerecho(), p));
         }
         return actual;
     }
 
-    // b) Buscar por codigo
-    public Producto buscar(int codigo) {
+    // b) Buscar por codigo. Devuelve null si no existe.
+    public Producto buscar(String codigo) {
         NodoArbol actual = raiz;
         while (actual != null) {
-            if (codigo == actual.producto.codigo) {
-                return actual.producto;
+            int comparacion = codigo.compareTo(actual.getElemento().getCodigo());
+            if (comparacion == 0) {
+                return actual.getElemento();
             }
-            if (codigo < actual.producto.codigo) {
-                actual = actual.izquierdo;
+            if (comparacion < 0) {
+                actual = actual.getIzquierdo();
             } else {
-                actual = actual.derecho;
+                actual = actual.getDerecho();
             }
         }
         return null;
     }
 
-    // c) Modificar nombre, precio o cantidad
-    public boolean modificar(int codigo, String nuevoNombre, double nuevoPrecio, int nuevaCantidad) {
-        Producto p = buscar(codigo);
-        if (p == null) {
+    public boolean existe(String codigo) {
+        return buscar(codigo) != null;
+    }
+
+    // c) Modificar: copia los datos de p al producto que tiene el mismo codigo.
+    // El codigo no cambia, asi el orden del arbol se conserva.
+    public boolean modificar(Producto p) {
+        Producto actual = buscar(p.getCodigo());
+        if (actual == null) {
             return false;
         }
-        p.nombre = nuevoNombre;
-        p.precio = nuevoPrecio;
-        p.cantidad = nuevaCantidad;
+        actual.setNombre(p.getNombre());
+        actual.setCategoria(p.getCategoria());
+        actual.setPrecio(p.getPrecio());
+        actual.setCantidad(p.getCantidad());
+        actual.setStockMinimo(p.getStockMinimo());
         return true;
     }
 
-    // g) Recorridos
-    public void inorden() {
-        inordenRec(raiz);
+    // g) Recorridos. Devuelven un String para mostrarlo en un JOptionPane.
+    public String inorden() {
+        return inordenRec(raiz);
     }
 
-    private void inordenRec(NodoArbol actual) {
-        if (actual != null) {
-            inordenRec(actual.izquierdo);
-            System.out.println(actual.producto);
-            inordenRec(actual.derecho);
+    private String inordenRec(NodoArbol actual) {
+        if (actual == null) {
+            return "";
         }
+        return inordenRec(actual.getIzquierdo())
+                + actual.getElemento() + "\n"
+                + inordenRec(actual.getDerecho());
     }
 
-    public void preorden() {
-        preordenRec(raiz);
+    public String preorden() {
+        return preordenRec(raiz);
     }
 
-    private void preordenRec(NodoArbol actual) {
-        if (actual != null) {
-            System.out.println(actual.producto);
-            preordenRec(actual.izquierdo);
-            preordenRec(actual.derecho);
+    private String preordenRec(NodoArbol actual) {
+        if (actual == null) {
+            return "";
         }
+        return actual.getElemento() + "\n"
+                + preordenRec(actual.getIzquierdo())
+                + preordenRec(actual.getDerecho());
     }
 
-    public void postorden() {
-        postordenRec(raiz);
+    public String postorden() {
+        return postordenRec(raiz);
     }
 
-    private void postordenRec(NodoArbol actual) {
-        if (actual != null) {
-            postordenRec(actual.izquierdo);
-            postordenRec(actual.derecho);
-            System.out.println(actual.producto);
+    private String postordenRec(NodoArbol actual) {
+        if (actual == null) {
+            return "";
         }
+        return postordenRec(actual.getIzquierdo())
+                + postordenRec(actual.getDerecho())
+                + actual.getElemento() + "\n";
     }
 
-    // Calcular valor total de todo el inventario
+    // Valor total del inventario: suma de precio * cantidad de cada producto
     public double calcularValorTotal() {
         return calcularRec(raiz);
     }
@@ -102,8 +128,8 @@ public class ArbolBST {
         if (actual == null) {
             return 0;
         }
-        return actual.producto.valorTotal()
-             + calcularRec(actual.izquierdo)
-             + calcularRec(actual.derecho);
+        return actual.getElemento().calcularValor()
+                + calcularRec(actual.getIzquierdo())
+                + calcularRec(actual.getDerecho());
     }
 }

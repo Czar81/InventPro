@@ -1,8 +1,8 @@
-package inventpro;
+package modelo;
 
 /**
- * ESQUELETO TEMPORAL para que compile la integracion.
- * Persona 3 reemplaza este archivo con su version final.
+ * Clase de datos: un pedido de reposicion por stock minimo.
+ * Se guarda dentro de cada NodoCola de la ColaPedidos.
  */
 public class Pedido {
 
@@ -39,6 +39,6 @@ public class Pedido {
 
     @Override
     public String toString() {
-        return "codigoProducto: " + codigoProducto + " | cantidad: " + cantidad + " | fecha: " + fecha;
+        return "Pedido | Producto: " + codigoProducto + " | Cantidad: " + cantidad + " | Fecha: " + fecha;
     }
 }

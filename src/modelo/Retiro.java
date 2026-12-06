@@ -1,8 +1,8 @@
-package inventpro;
+package modelo;
 
 /**
- * ESQUELETO TEMPORAL para que compile la integracion.
- * Persona 3 reemplaza este archivo con su version final.
+ * Clase de datos: un producto retirado (vencido, danado o descontinuado).
+ * Se guarda dentro de cada NodoPila de la PilaRetiros.
  */
 public class Retiro {
 
@@ -48,6 +48,6 @@ public class Retiro {
 
     @Override
     public String toString() {
-        return "codigoProducto: " + codigoProducto + " | motivo: " + motivo + " | cantidad: " + cantidad + " | fecha: " + fecha;
+        return "Retiro | Producto: " + codigoProducto + " | Motivo: " + motivo + " | Cantidad: " + cantidad + " | Fecha: " + fecha;
     }
 }

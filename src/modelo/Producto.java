@@ -90,8 +90,8 @@ public class Producto {
         this.stockMinimo = stockMinimo;
     }
 
-    @Override
-    public String toString() {
+    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    public String mostrar() {
         return "Codigo: " + codigo + " | Nombre: " + nombre
                 + " | Categoria: " + categoria + " | Precio: " + precio
                 + " | Cantidad: " + cantidad + " | Stock min: " + stockMinimo

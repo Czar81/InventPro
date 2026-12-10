@@ -95,7 +95,7 @@ public class ArbolBST {
             return "";
         }
         return inordenRec(actual.getIzquierdo())
-                + actual.getElemento() + "\n"
+                + actual.getElemento().mostrar() + "\n"
                 + inordenRec(actual.getDerecho());
     }
 
@@ -107,7 +107,7 @@ public class ArbolBST {
         if (actual == null) {
             return "";
         }
-        return actual.getElemento() + "\n"
+        return actual.getElemento().mostrar() + "\n"
                 + preordenRec(actual.getIzquierdo())
                 + preordenRec(actual.getDerecho());
     }
@@ -122,7 +122,7 @@ public class ArbolBST {
         }
         return postordenRec(actual.getIzquierdo())
                 + postordenRec(actual.getDerecho())
-                + actual.getElemento() + "\n";
+                + actual.getElemento().mostrar() + "\n";
     }
 
     // Valor total del inventario: suma de precio * cantidad de cada producto

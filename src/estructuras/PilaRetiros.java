@@ -53,7 +53,7 @@ public class PilaRetiros {
         String s = "";
         NodoPila aux = cima;
         while (aux != null) {
-            s += aux.getElemento() + "\n";
+            s += aux.getElemento().mostrar() + "\n";
             aux = aux.getSiguiente();
         }
         return s;

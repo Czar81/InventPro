@@ -63,7 +63,7 @@ public class ColaPedidos {
         String s = "";
         NodoCola aux = inicio;
         while (aux != null) {
-            s += aux.getElemento() + "\n";
+            s += aux.getElemento().mostrar() + "\n";
             aux = aux.getSiguiente();
         }
         return s;

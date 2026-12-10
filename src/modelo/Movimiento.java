@@ -80,8 +80,8 @@ public class Movimiento {
         this.responsable = responsable;
     }
 
-    @Override
-    public String toString() {
+    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    public String mostrar() {
         return "Mov: " + codigoMovimiento + " | " + tipo + " | Producto: " + codigoProducto
                 + " - " + nombreProducto + " | Cantidad: " + cantidad
                 + " | Fecha: " + fecha + " | Responsable: " + responsable;

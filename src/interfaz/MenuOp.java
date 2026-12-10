@@ -148,7 +148,7 @@ public class MenuOp {
         if (p == null) {
             error("No existe un producto con el codigo " + codigo + ".");
         } else {
-            info(p.toString());
+            info(p.mostrar());
         }
     }
 
@@ -163,7 +163,7 @@ public class MenuOp {
             error("No existe un producto con el codigo " + codigo + ".");
             return;
         }
-        info("Datos actuales:\n" + actual
+        info("Datos actuales:\n" + actual.mostrar()
                 + "\n\nLa cantidad no se modifica aqui: use entradas, salidas o retiros.");
         Producto nuevo = pedirDatosProducto(codigo, false);
         if (nuevo == null) {
@@ -262,7 +262,7 @@ public class MenuOp {
             return;
         }
         Pedido frente = gestor.verPedidoFrente();
-        if (!validador.confirmar("Desea atender el primer pedido?\n" + frente)) {
+        if (!validador.confirmar("Desea atender el primer pedido?\n" + frente.mostrar())) {
             return;
         }
         String fecha = pedirFecha();
@@ -325,7 +325,7 @@ public class MenuOp {
         String texto = gestor.consultarRetiros();
         Retiro cima = gestor.verCimaRetiro();
         if (cima != null) {
-            texto += "\nUltimo retiro (cima): " + cima;
+            texto += "\nUltimo retiro (cima): " + cima.mostrar();
         }
         mostrarTexto("Productos retirados (ultimo primero)", texto);
     }

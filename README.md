@@ -8,10 +8,10 @@ Curso: SC-304 Estructura de Datos, Universidad Fidélitas. Grupo 5.
 
 | Persona | Integrante | Parte |
 |---|---|---|
-| 1 | _(nombre)_ | Árbol BST: `Producto`, `NodoArbol`, `ArbolBST` (opciones a, b, c, g) |
-| 2 | _(nombre)_ | Lista doble: `Movimiento`, `NodoLista`, `ListaDoble` (opciones d, e, f) |
-| 3 | _(nombre)_ | Cola y pila: `Pedido`, `NodoCola`, `ColaPedidos`, `Retiro`, `NodoPila`, `PilaRetiros` (opciones h, i, j, k) |
-| 4 | _(nombre)_ | Integración: `GestorInventario`, `MenuOp`, `Principal`, `Validador` (opción l), README y repositorio |
+| 1 | Jeremy Elizondo Ramos | Árbol BST: `Producto`, `NodoArbol`, `ArbolBST` (opciones a, b, c, g) |
+| 2 | Siani Obando Delgado | Lista doble: `Movimiento`, `NodoLista`, `ListaDoble` (opciones d, e, f) |
+| 3 | Camila Orozco Barrientos | Cola y pila: `Pedido`, `NodoCola`, `ColaPedidos`, `Retiro`, `NodoPila`, `PilaRetiros` (opciones h, i, j, k) |
+| 4 | Ian Zúñiga Alfaro | Integración: `GestorInventario`, `MenuOp`, `Principal`, `Validador` (opción l), README y repositorio |
 
 ## Cómo ejecutar
 

@@ -44,7 +44,7 @@ public class ListaDoble {
         String s = "";
         NodoLista aux = inicio;
         while (aux != null) {
-            s += aux.getElemento() + "\n";
+            s += aux.getElemento().mostrar() + "\n";
             aux = aux.getSiguiente();
         }
         return s;
@@ -58,7 +58,7 @@ public class ListaDoble {
         String s = "";
         NodoLista aux = fin;
         while (aux != null) {
-            s += aux.getElemento() + "\n";
+            s += aux.getElemento().mostrar() + "\n";
             aux = aux.getAnterior();
         }
         return s;

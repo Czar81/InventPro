@@ -37,8 +37,8 @@ public class Pedido {
         this.fecha = fecha;
     }
 
-    @Override
-    public String toString() {
+    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    public String mostrar() {
         return "Pedido | Producto: " + codigoProducto + " | Cantidad: " + cantidad + " | Fecha: " + fecha;
     }
 }

@@ -46,8 +46,8 @@ public class Retiro {
         this.fecha = fecha;
     }
 
-    @Override
-    public String toString() {
+    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    public String mostrar() {
         return "Retiro | Producto: " + codigoProducto + " | Motivo: " + motivo + " | Cantidad: " + cantidad + " | Fecha: " + fecha;
     }
 }

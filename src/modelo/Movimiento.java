@@ -1,8 +1,8 @@
 package modelo;
 
 /**
- * Clase de datos: una entrada o salida de inventario.
- * Se guarda dentro de cada NodoLista de la ListaDoble.
+ * Una entrada o salida de inventario.
+ * Va dentro de cada NodoLista de la ListaDoble.
  */
 public class Movimiento {
 
@@ -80,7 +80,7 @@ public class Movimiento {
         this.responsable = responsable;
     }
 
-    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    // Datos del movimiento en una linea, para el JOptionPane
     public String mostrar() {
         return "Mov: " + codigoMovimiento + " | " + tipo + " | Producto: " + codigoProducto
                 + " - " + nombreProducto + " | Cantidad: " + cantidad

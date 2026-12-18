@@ -11,19 +11,19 @@ import modelo.Producto;
 import modelo.Retiro;
 
 /**
- * Clase gestora: conecta las cuatro estructuras del sistema.
+ * Clase que une las cuatro estructuras del inventario:
  *
- *  - arbol     (ArbolBST)    catalogo de productos por codigo
- *  - historial (ListaDoble)  entradas y salidas
- *  - pedidos   (ColaPedidos) pedidos de reposicion por stock minimo (FIFO)
- *  - retiros   (PilaRetiros) productos vencidos, danados o descontinuados (LIFO)
+ * arbol (ArbolBST): catalogo de productos ordenado por codigo
+ * historial (ListaDoble): entradas y salidas
+ * pedidos (ColaPedidos): pedidos de reposicion por stock minimo
+ * retiros (PilaRetiros): productos vencidos, danados o descontinuados
  *
- * Ejemplo del flujo integrado: una salida que deja un producto en el stock
- * minimo actualiza la cantidad en el arbol, queda registrada en la lista
- * y genera un pedido en la cola.
+ * Por ejemplo, si una salida deja un producto en el stock minimo, se
+ * actualiza la cantidad en el arbol, se guarda el movimiento en la lista
+ * y se mete un pedido en la cola.
  *
- * Esta clase no muestra ventanas: devuelve true/false o texto, y deja en
- * "mensaje" el detalle de la ultima operacion para que MenuOp lo muestre.
+ * Aqui no se usan ventanas. Los metodos devuelven true/false o texto y
+ * el detalle queda en "mensaje" para que MenuOp lo muestre.
  */
 public class GestorInventario {
 
@@ -50,12 +50,12 @@ public class GestorInventario {
         return mensaje;
     }
 
-    // ---------------------------------------------------------------
-    // Productos (ArbolBST) - opciones a, b, c y g
-    // ---------------------------------------------------------------
+    /*
+     * Productos (ArbolBST): opciones a, b, c y g
+     */
 
     // a) Registra el producto si el codigo no esta repetido.
-    // Si queda en el stock minimo genera el pedido (fecha para el pedido).
+    // Si ya entra en stock minimo se genera el pedido con esa fecha.
     public boolean registrarProducto(Producto p, String fecha) {
         if (arbol.existe(p.getCodigo())) {
             mensaje = "Ya existe un producto con el codigo " + p.getCodigo() + ".";
@@ -109,9 +109,9 @@ public class GestorInventario {
         return arbol.calcularValorTotal();
     }
 
-    // ---------------------------------------------------------------
-    // Movimientos (ListaDoble) - opciones d, e y f
-    // ---------------------------------------------------------------
+    /*
+     * Movimientos (ListaDoble): opciones d, e y f
+     */
 
     // d) Suma la cantidad al producto y guarda el movimiento
     public boolean registrarEntrada(String codigo, int cant, String fecha, String responsable) {
@@ -177,9 +177,9 @@ public class GestorInventario {
         historial.insertar(m);
     }
 
-    // ---------------------------------------------------------------
-    // Stock minimo y pedidos (ColaPedidos) - opciones h e i
-    // ---------------------------------------------------------------
+    /*
+     * Stock minimo y pedidos (ColaPedidos): opciones h e i
+     */
 
     // Si el producto esta en stock minimo agrega la alerta al mensaje.
     // Solo genera el pedido cuando el producto acaba de llegar al minimo
@@ -273,9 +273,9 @@ public class GestorInventario {
         return true;
     }
 
-    // ---------------------------------------------------------------
-    // Retiros (PilaRetiros) - opciones j y k
-    // ---------------------------------------------------------------
+    /*
+     * Retiros (PilaRetiros): opciones j y k
+     */
 
     // j) Descuenta la cantidad retirada y guarda el retiro en la pila.
     // La confirmacion (RNF-09) se pide en MenuOp antes de llamar aqui.

@@ -105,9 +105,9 @@ public class MenuOp {
         }
     }
 
-    // ---------------------------------------------------------------
-    // Opciones
-    // ---------------------------------------------------------------
+    /*
+     * Opciones del menu
+     */
 
     // a)
     private void registrarProducto() {
@@ -339,10 +339,10 @@ public class MenuOp {
         }
     }
 
-    // ---------------------------------------------------------------
-    // Lectura de datos: repiten la pregunta hasta que el dato sea valido.
-    // Devuelven null si el usuario presiona Cancelar.
-    // ---------------------------------------------------------------
+    /*
+     * Metodos para pedir datos: repiten la pregunta hasta que el dato sea valido.
+     * Si el usuario presiona Cancelar devuelven null.
+     */
 
     private String pedirTexto(String mensaje) {
         while (true) {
@@ -479,9 +479,9 @@ public class MenuOp {
                 Integer.parseInt(cantidad), Integer.parseInt(minimo));
     }
 
-    // ---------------------------------------------------------------
-    // Mensajes
-    // ---------------------------------------------------------------
+    /*
+     * Mensajes
+     */
 
     private void info(String mensaje) {
         JOptionPane.showMessageDialog(null, mensaje, TITULO, JOptionPane.PLAIN_MESSAGE);

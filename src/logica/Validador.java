@@ -3,10 +3,10 @@ package logica;
 import javax.swing.JOptionPane;
 
 /**
- * Validaciones de los datos que escribe el usuario.
- * Revisa caracter por caracter con charAt (visto en clase, recursividad),
- * sin Character, substring ni split. MenuOp limpia el texto (trim y
- * mayusculas/minusculas) antes de validar.
+ * Validaciones de lo que escribe el usuario en los JOptionPane.
+ * Se revisa letra por letra con charAt, como lo vimos en clase.
+ * MenuOp ya le hace trim y pasa el texto a mayusculas o minusculas
+ * antes de llamar a estos metodos.
  */
 public class Validador {
 

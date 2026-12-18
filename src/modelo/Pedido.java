@@ -1,8 +1,8 @@
 package modelo;
 
 /**
- * Clase de datos: un pedido de reposicion por stock minimo.
- * Se guarda dentro de cada NodoCola de la ColaPedidos.
+ * Pedido de reposicion cuando un producto llega al stock minimo.
+ * Va dentro de cada NodoCola de la ColaPedidos.
  */
 public class Pedido {
 
@@ -37,7 +37,7 @@ public class Pedido {
         this.fecha = fecha;
     }
 
-    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    // Datos del pedido en una linea, para el JOptionPane
     public String mostrar() {
         return "Pedido | Producto: " + codigoProducto + " | Cantidad: " + cantidad + " | Fecha: " + fecha;
     }

@@ -1,8 +1,8 @@
 package modelo;
 
 /**
- * Clase de datos: representa un producto del inventario.
- * Se guarda dentro de cada NodoArbol del ArbolBST, ordenado por codigo.
+ * Un producto del inventario.
+ * Cada NodoArbol del ArbolBST guarda uno y el arbol los ordena por codigo.
  */
 public class Producto {
 
@@ -90,7 +90,7 @@ public class Producto {
         this.stockMinimo = stockMinimo;
     }
 
-    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    // Datos del producto en una linea, para el JOptionPane
     public String mostrar() {
         return "Codigo: " + codigo + " | Nombre: " + nombre
                 + " | Categoria: " + categoria + " | Precio: " + precio

@@ -1,8 +1,8 @@
 package modelo;
 
 /**
- * Clase de datos: un producto retirado (vencido, danado o descontinuado).
- * Se guarda dentro de cada NodoPila de la PilaRetiros.
+ * Producto retirado (vencido, danado o descontinuado).
+ * Va dentro de cada NodoPila de la PilaRetiros.
  */
 public class Retiro {
 
@@ -46,7 +46,7 @@ public class Retiro {
         this.fecha = fecha;
     }
 
-    // Texto con los datos, para mostrarlos en los cuadros de dialogo
+    // Datos del retiro en una linea, para el JOptionPane
     public String mostrar() {
         return "Retiro | Producto: " + codigoProducto + " | Motivo: " + motivo + " | Cantidad: " + cantidad + " | Fecha: " + fecha;
     }
